@@ -26,15 +26,15 @@ function MainAppContent() {
       canvas.width = 128;
       canvas.height = 128;
       const ctx = canvas.getContext('2d');
-      
+
       // Render as circle
       ctx.beginPath();
       ctx.arc(64, 64, 64, 0, Math.PI * 2);
       ctx.closePath();
       ctx.clip();
-      
+
       ctx.drawImage(img, 0, 0, 128, 128);
-      
+
       let link = document.querySelector("link[rel~='icon']");
       if (!link) {
         link = document.createElement('link');
