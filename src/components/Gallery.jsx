@@ -42,10 +42,10 @@ export const Gallery = () => {
   ];
 
   return (
-    <section id="gallery" style={{ padding: '4rem 1.5rem', background: 'var(--bg-primary)' }}>
-      <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+    <section id="gallery" className="section">
+      <div style={{ width: '100%' }}>
         <h2 style={{ 
-          fontSize: '2.5rem', 
+          fontSize: 'clamp(1.75rem, 4vw, 2.5rem)', 
           fontWeight: '600', 
           color: 'var(--text-primary)', 
           marginBottom: '3rem',

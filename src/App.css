@@ -2,6 +2,50 @@
 .main-with-sidebar {
   margin-left: 280px;
   transition: margin-left 0.3s ease;
+  width: calc(100% - 280px);
+}
+
+.main-with-sidebar footer {
+  margin-left: 0;
+  width: 100%;
+}
+
+/* Fixed controls (menu + theme toggle) */
+.fixed-controls-offset {
+  padding-top: 5rem;
+}
+
+.theme-toggle-btn {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 1000;
+}
+
+.theme-toggle-btn button {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.75rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  outline: none;
+  width: 45px;
+  height: 45px;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+}
+
+/* Justified body copy */
+.text-justify {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
 }
 
 /* Sidebar Styles */
@@ -194,6 +238,7 @@
   
   .main-with-sidebar {
     margin-left: 260px;
+    width: calc(100% - 260px);
   }
   
   .sidebar {
@@ -225,10 +270,50 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 10005 !important;
+    background: var(--bg-secondary) !important;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: var(--shadow-md) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transform: none !important;
+    will-change: auto !important;
   }
 
   .main-with-sidebar {
     margin-left: 0;
+    width: 100%;
+  }
+
+  .fixed-controls-offset {
+    padding-top: 4.5rem;
+  }
+
+  .theme-toggle-btn {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 10000 !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .theme-toggle-btn button {
+    background: var(--bg-secondary) !important;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: var(--shadow-md) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  /* Footer mobile spacing fix */
+  .site-footer {
+    margin-top: 1rem !important;
   }
 
   .sidebar-open {
@@ -364,9 +449,8 @@
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 2rem;
-  justify-items: center;
 }
 
 .gallery-item {
@@ -377,7 +461,6 @@
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   border: 1px solid var(--border-color);
   width: 100%;
-  max-width: 320px;
 }
 
 .gallery-item:hover {
@@ -397,50 +480,77 @@
   transform: scale(1.05);
 }
 
+/* Projects grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 3rem;
+  width: 100%;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+@media (max-width: 992px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.category-filters {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  background: var(--bg-glass);
+  padding: 0.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  max-width: 100%;
+}
+
 /* Gallery responsive design */
 @media (max-width: 768px) {
   .gallery-grid {
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
     gap: 1.5rem;
-    padding: 0 0.5rem;
   }
-  
-  .gallery-item {
-    max-width: 280px;
-  }
-  
+
   .gallery-item img {
     height: 180px;
+  }
+
+  .projects-grid {
+    gap: 1.5rem;
   }
 }
 
 @media (max-width: 480px) {
   .gallery-grid {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.25rem;
-    padding: 0 0.25rem;
-  }
-  
-  .gallery-item {
-    max-width: 250px;
-  }
-  
-  .gallery-item img {
-    height: 160px;
-  }
-}
-
-@media (max-width: 360px) {
-  .gallery-grid {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 1.25rem;
   }
-  
-  .gallery-item {
-    max-width: 100%;
-  }
-  
+
   .gallery-item img {
-    height: 140px;
+    height: 200px;
   }
 }

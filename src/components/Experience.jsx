@@ -3,36 +3,36 @@ import { Briefcase, Calendar, MapPin } from 'lucide-react';
 
 const experiences = [
   {
-    role: 'Managing Director & IT Advisor',
-    company: 'Innovatech Ventures',
-    duration: '2023 - Present',
-    location: 'Bangalore, India',
+    role: 'Executive Director',
+    company: 'Techproxima',
+    duration: '2018 - Present',
+    location: 'Dubai, UAE',
     details: [
-      'Orchestrated strategic funding and operational roadmap for 4 high-growth SaaS startups.',
-      'Advised enterprise clients on digital migration pathways and multi-cloud server setups.',
-      'Led cross-functional teams of 30+ developers, designers, and marketing strategists.',
+      'Leading enterprise digital transformation initiatives across healthcare, education, and corporate sectors in the Middle East.',
+      'Overseeing cyber security strategy, compliance frameworks, and encrypted communication systems for critical infrastructure.',
+      'Driving technology partnerships and cloud migration programs that improve operational efficiency for regional clients.',
     ],
   },
   {
-    role: 'Chief Technology Officer (CTO)',
-    company: 'CloudFlow Startups',
-    duration: '2021 - 2023',
-    location: 'Hyderabad, India',
+    role: 'Senior IT & Cyber Security Consultant',
+    company: 'Independent / Regional Enterprises',
+    duration: '2012 - 2018',
+    location: 'UAE & Middle East',
     details: [
-      'Directed containerization programs and CI/CD pipelines, saving 40% in build resources.',
-      'Authored the corporate tech stack blueprint and selected vendor partnerships for system tools.',
-      'Managed data storage audits to guarantee compliance with cybersecurity frameworks.',
+      'Advised organizations on enterprise architecture, multi-cloud deployments, and secure infrastructure design.',
+      'Implemented advanced threat detection, data protection policies, and regulatory compliance across healthcare and finance.',
+      'Led cross-functional teams delivering large-scale IT modernization and security audit programs.',
     ],
   },
   {
-    role: 'IT Consultant & SDE III',
-    company: 'AppForge Systems',
-    duration: '2019 - 2021',
-    location: 'Chennai, India',
+    role: 'IT Specialist & Technology Lead',
+    company: 'Enterprise IT Services',
+    duration: '2006 - 2012',
+    location: 'India & Middle East',
     details: [
-      'Delivered robust frontend architectures for high-traffic e-commerce solutions.',
-      'Optimized database indexes and legacy query systems to improve server response times by 20%.',
-      'Bridged client business briefs into actionable execution blueprints for internal dev teams.',
+      'Built and maintained secure IT ecosystems for growing businesses, including network design and system administration.',
+      'Delivered healthcare and education technology solutions with a focus on reliability, scalability, and data integrity.',
+      'Established foundational security practices that evolved into enterprise-grade cyber security programs.',
     ],
   },
 ];
@@ -41,7 +41,7 @@ export const Experience = () => {
   return (
     <section id="experience" className="section" style={{ position: 'relative' }}>
       {/* Title */}
-      <div style={{ textAlign: 'center', marginBottom: '5rem' }}>
+      <div className="experience-title-block" style={{ textAlign: 'center', marginBottom: '5rem' }}>
         <div
           className="reveal-on-scroll"
           style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent-primary)', fontWeight: 600, fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem' }}
@@ -57,12 +57,12 @@ export const Experience = () => {
       </div>
 
       {/* Timeline Layout */}
-      <div style={{ position: 'relative', maxWidth: '800px', margin: '0 auto' }}>
+      <div style={{ position: 'relative', maxWidth: '800px', margin: '0 auto', width: '100%' }}>
         {/* Central Vertical Line */}
         <div className="timeline-line" />
 
         {/* Timeline Items */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '4rem' }}>
+        <div className="timeline-items-container" style={{ display: 'flex', flexDirection: 'column', gap: '4rem' }}>
           {experiences.map((exp, index) => {
             const isLeft = index % 2 === 0;
 
@@ -132,7 +132,7 @@ export const Experience = () => {
                       >
                         <Calendar size={12} /> {exp.duration}
                       </span>
-                      <h3 style={{ fontSize: '1.35rem', color: 'var(--text-primary)', fontWeight: 700, marginBottom: '0.25rem' }}>
+                      <h3 style={{ fontSize: 'clamp(1.1rem, 3vw, 1.35rem)', color: 'var(--text-primary)', fontWeight: 700, marginBottom: '0.25rem' }}>
                         {exp.role}
                       </h3>
                       <h4 style={{ fontSize: '1.05rem', color: 'var(--text-secondary)', fontWeight: 500, marginBottom: '0.5rem' }}>
@@ -143,12 +143,12 @@ export const Experience = () => {
                       </p>
                       <ul style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
                         {exp.details.map((detail, dIdx) => (
-                          <li key={dIdx}>{detail}</li>
+                          <li key={dIdx} className="text-justify">{detail}</li>
                         ))}
                       </ul>
                     </div>
                   ) : (
-                    <div />
+                    <div aria-hidden="true" />
                   )}
 
                   {/* Right Column content */}
@@ -173,7 +173,7 @@ export const Experience = () => {
                       >
                         <Calendar size={12} /> {exp.duration}
                       </span>
-                      <h3 style={{ fontSize: '1.35rem', color: 'var(--text-primary)', fontWeight: 700, marginBottom: '0.25rem' }}>
+                      <h3 style={{ fontSize: 'clamp(1.1rem, 3vw, 1.35rem)', color: 'var(--text-primary)', fontWeight: 700, marginBottom: '0.25rem' }}>
                         {exp.role}
                       </h3>
                       <h4 style={{ fontSize: '1.05rem', color: 'var(--text-secondary)', fontWeight: 500, marginBottom: '0.5rem' }}>
@@ -184,12 +184,12 @@ export const Experience = () => {
                       </p>
                       <ul style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
                         {exp.details.map((detail, dIdx) => (
-                          <li key={dIdx}>{detail}</li>
+                          <li key={dIdx} className="text-justify">{detail}</li>
                         ))}
                       </ul>
                     </div>
                   ) : (
-                    <div />
+                    <div aria-hidden="true" />
                   )}
                 </div>
               </div>
@@ -209,8 +209,22 @@ export const Experience = () => {
             padding-left: 50px !important;
             gap: 0 !important;
           }
-          .timeline-content-wrapper > div:nth-child(even) {
+          .timeline-content-wrapper > div[aria-hidden="true"] {
             display: none !important;
+          }
+          .timeline-items-container {
+            gap: 2rem !important;
+          }
+          .experience-title-block {
+            margin-bottom: 2.5rem !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .timeline-items-container {
+            gap: 1.5rem !important;
+          }
+          .experience-title-block {
+            margin-bottom: 2rem !important;
           }
         }
       `}</style>

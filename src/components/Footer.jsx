@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Phone } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 
 export const Footer = () => {
   const scrollToTop = () => {
@@ -7,7 +7,7 @@ export const Footer = () => {
   };
 
   return (
-    <footer style={{ borderTop: '1px solid var(--border-color)', background: 'var(--bg-secondary)', padding: '2.5rem 1.5rem', marginTop: '4rem' }}>
+    <footer className="site-footer" style={{ borderTop: '1px solid var(--border-color)', background: 'var(--bg-secondary)', padding: '2.5rem 1.5rem', marginTop: '2rem' }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.5rem' }}>
 
         {/* Back to top icon */}
@@ -34,9 +34,10 @@ export const Footer = () => {
         {/* Branding & Text */}
         <div style={{
           textAlign: 'center',
-          fontSize: '0.95rem',
+          fontSize: 'clamp(0.85rem, 2.5vw, 0.95rem)',
           color: 'var(--text-secondary)',
-          marginLeft: 'calc(280px / 2)' // Offset by half sidebar width to center in visible area
+          lineHeight: 1.6,
+          maxWidth: '100%',
         }}>
           <span>© {new Date().getFullYear()} Sheik Salim Abdul Rahaman. All rights reserved.</span>
         </div>

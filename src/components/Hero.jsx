@@ -2,23 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { ArrowRight, Mail } from 'lucide-react';
 import sheikSalimImg from '../assets/sheik salim.png';
 
-const GithubIcon = ({ size = 20 }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-    <path d="M9 18c-4.51 2-5-2-7-2" />
-  </svg>
-);
-
 const LinkedinIcon = ({ size = 20 }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -55,23 +38,26 @@ const InstagramIcon = ({ size = 20 }) => (
   </svg>
 );
 
+const TYPEWRITER_WORDS = ['Executive Director', 'Cyber Security Expert', 'Technology Leader'];
+
 export const Hero = () => {
-  const words = ['Executive Director', 'Cyber Security Expert', 'Technology Leader'];
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [displayText, setDisplayText] = useState('Executive Director');
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     let timer;
-    const currentWord = words[currentWordIndex];
+    const currentWord = TYPEWRITER_WORDS[currentWordIndex];
 
     if (!isDeleting && displayText === currentWord) {
       timer = setTimeout(() => {
         setIsDeleting(true);
       }, 1500);
     } else if (isDeleting && displayText === '') {
-      setIsDeleting(false);
-      setCurrentWordIndex((prev) => (prev + 1) % words.length);
+      timer = setTimeout(() => {
+        setIsDeleting(false);
+        setCurrentWordIndex((prev) => (prev + 1) % TYPEWRITER_WORDS.length);
+      }, 50);
     } else if (isDeleting) {
       timer = setTimeout(() => {
         setDisplayText(currentWord.substring(0, displayText.length - 1));
@@ -86,12 +72,10 @@ export const Hero = () => {
   }, [displayText, isDeleting, currentWordIndex]);
 
   return (
-    <section id="home" className="section" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', paddingTop: '60px' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '3rem', width: '100%', alignItems: 'center' }} className="hero-grid">
+    <section id="home" className="section hero-section">
+      <div className="hero-grid">
         {/* Hero Content Left */}
-        <div
-          style={{ display: 'flex', flexDirection: 'column', gap: '2rem', textAlign: 'left' }}
-        >
+        <div className="hero-content">
           <h1
             className="hero-animate hero-delay-2"
             style={{
@@ -106,41 +90,31 @@ export const Hero = () => {
           </h1>
 
           <div
-            className="hero-animate hero-delay-3"
+            className="hero-animate hero-delay-3 typewriter-container"
             style={{
-              fontSize: 'clamp(1.5rem, 3vw, 2.25rem)',
               color: 'var(--text-primary)',
               fontWeight: 600,
               marginTop: '0.5rem',
               marginBottom: '0.5rem',
-              minHeight: '3.2rem', // More breathing room
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'center',
             }}
           >
-            <div style={{ display: 'block', lineHeight: '1.4' }}>
+            <div className="typewriter-line">
               I am a{' '}
-              <div 
-                style={{ 
-                  color: 'var(--accent-primary)',
-                  display: 'inline-block',
-                  minWidth: '280px', // More space for longer text
-                  verticalAlign: 'baseline'
-                }}
-              >
+              <span className="typewriter-text">
                 {displayText}
                 <span className="typewriter-cursor">|</span>
-              </div>
+              </span>
             </div>
           </div>
 
           <p
-            className="hero-animate hero-delay-4"
+            className="hero-animate hero-delay-4 text-justify hero-description"
             style={{
               fontSize: '1.15rem',
               color: 'var(--text-secondary)',
-              maxWidth: '600px',
               lineHeight: 1.7,
               marginTop: '0.5rem',
             }}
@@ -245,6 +219,60 @@ export const Hero = () => {
       </div>
 
       <style>{`
+        .hero-section {
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .hero-grid {
+          display: grid;
+          grid-template-columns: 1.2fr 0.8fr;
+          gap: 3rem;
+          width: 100%;
+          align-items: center;
+        }
+        .hero-content {
+          display: flex;
+          flex-direction: column;
+          gap: 2rem;
+          text-align: left;
+        }
+        .hero-description {
+          max-width: 600px;
+        }
+        .typewriter-line {
+          display: block;
+          line-height: 1.4;
+        }
+        .typewriter-container {
+          font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+          min-height: 2.8rem;
+        }
+        @media (max-width: 992px) {
+          .typewriter-container {
+            font-size: 1.4rem;
+            min-height: 2.2rem;
+          }
+        }
+        @media (max-width: 768px) {
+          .typewriter-container {
+            font-size: 1.25rem;
+            min-height: 2.0rem;
+          }
+        }
+        @media (max-width: 480px) {
+          .typewriter-container {
+            font-size: 1.1rem;
+            min-height: 1.8rem;
+          }
+        }
+        .typewriter-text {
+          color: var(--accent-primary);
+          display: inline-block;
+          min-width: min(280px, 100%);
+          vertical-align: baseline;
+        }
         @keyframes morphing {
           0% {
             border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
@@ -285,17 +313,27 @@ export const Hero = () => {
         }
         @media (max-width: 992px) {
           .hero-grid {
-            grid-template-columns: 1fr !important;
-            gap: 2.5rem !important;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
             text-align: center;
           }
-          .hero-grid > div {
-            text-align: center !important;
-            align-items: center !important;
+          .hero-content {
+            text-align: center;
+            align-items: center;
+          }
+          .hero-description {
+            max-width: 100%;
           }
           .hero-graphics {
             order: -1;
             margin-bottom: 1rem;
+          }
+        }
+        @media (max-width: 480px) {
+          .typewriter-text {
+            min-width: 0;
+            display: inline-block;
+            margin-top: 0;
           }
         }
       `}</style>

@@ -1,8 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { Mail, MapPin, Send, MessageSquare, CheckCircle, AlertCircle } from 'lucide-react';
 import HCaptcha from '@hcaptcha/react-hcaptcha';
+import { useTheme } from '../context/ThemeContext';
 
 export const Contact = () => {
+  const { theme } = useTheme();
+  const captchaRef = useRef(null);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState('idle');
   const [errors, setErrors] = useState({});
@@ -75,6 +78,7 @@ export const Contact = () => {
       setFormData({ name: '', email: '', message: '' });
       setIsCaptchaVerified(false);
       setCaptchaToken(null);
+      captchaRef.current?.resetCaptcha();
       setTimeout(() => setStatus('idle'), 5000);
     }, 1500);
   };
@@ -97,15 +101,15 @@ export const Contact = () => {
         </h2>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '0.8fr 1.2fr', gap: '3rem', width: '100%' }} className="contact-grid">
+      <div className="contact-grid">
         {/* Info Column */}
         <div
           className="reveal-left"
           style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', textAlign: 'left' }}
         >
-          <h3 style={{ fontSize: '1.75rem', fontWeight: 600 }}>Let's discuss a project!</h3>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', lineHeight: 1.6 }}>
-            Have an exciting idea or need a dedicated engineer to augment your team? Feel free to reach out. I am always open to discussing new initiatives, creative integrations, or cloud opportunities.
+          <h3 style={{ fontSize: 'clamp(1.35rem, 3vw, 1.75rem)', fontWeight: 600 }}>Let's discuss your next initiative</h3>
+          <p className="text-justify" style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', lineHeight: 1.6 }}>
+            Whether you need strategic technology leadership, cyber security guidance, or enterprise digital transformation, I am always open to meaningful conversations and new partnerships across the Middle East and beyond.
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginTop: '1rem' }}>
@@ -299,13 +303,16 @@ export const Contact = () => {
                 background: 'var(--bg-secondary)',
                 display: 'flex',
                 justifyContent: 'center',
+                overflow: 'auto',
+                maxWidth: '100%',
               }}>
                 <HCaptcha
+                  ref={captchaRef}
                   sitekey={import.meta.env.VITE_HCAPTCHA_SITE_KEY}
                   onVerify={handleCaptchaVerify}
                   onExpire={handleCaptchaExpire}
                   onError={handleCaptchaError}
-                  theme="dark" // You can change this to "light" if needed
+                  theme={theme}
                 />
               </div>
               {errors.captcha && (
@@ -356,14 +363,6 @@ export const Contact = () => {
         </div>
       </div>
 
-      <style>{`        
-        @media (max-width: 768px) {
-          .contact-grid {
-            grid-template-columns: 1fr !important;
-            gap: 2.5rem !important;
-          }
-        }
-      `}</style>
     </section>
   );
 };

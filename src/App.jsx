@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
-import { Sun, Moon } from 'lucide-react';
+import { Sun, Moon, Menu, X } from 'lucide-react';
 import Sidebar from './components/Sidebar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -16,6 +16,7 @@ import './App.css';
 function MainAppContent() {
   const [showPreloader, setShowPreloader] = useState(false); // Temporarily disable preloader
   const [revealWebsite, setRevealWebsite] = useState(true); // Show website immediately
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
   // Dynamic circular favicon generator
   useEffect(() => {
@@ -102,6 +103,39 @@ function MainAppContent() {
         />
       )}
 
+      {/*
+        FIXED CONTROLS — rendered at React fragment ROOT level, completely
+        outside any CSS-animated or transformed parent element.
+        This is critical: CSS animations/transforms create a new stacking
+        context which BREAKS position:fixed on iOS Safari and many Android
+        browsers, causing the button to scroll with the page.
+        By placing them here (outside any animated wrapper), they stay
+        perfectly pinned at the same position during all scroll events.
+      */}
+      {revealWebsite && (
+        <>
+          {/* Mobile Hamburger Menu — fixed top-left */}
+          <button
+            className="mobile-menu-toggle"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            aria-label="Toggle Navigation"
+          >
+            {sidebarOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+
+          {/* Theme Toggle — fixed top-right */}
+          <div className="theme-toggle-btn">
+            <button
+              onClick={toggleTheme}
+              aria-label="Toggle Theme"
+              className="hover-scale glass-panel"
+            >
+              {theme === 'dark' ? <Sun size={20} style={{ color: '#fbbf24' }} /> : <Moon size={20} style={{ color: '#6366f1' }} />}
+            </button>
+          </div>
+        </>
+      )}
+
       {revealWebsite && (
         <div
           style={{
@@ -109,8 +143,11 @@ function MainAppContent() {
             animation: 'fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
           }}
         >
-          {/* Sidebar Navigation */}
-          <Sidebar />
+          {/* Sidebar Navigation — receives open state from above */}
+          <Sidebar
+            isOpen={sidebarOpen}
+            onClose={() => setSidebarOpen(false)}
+          />
 
           {/* Moving Particles Background */}
           <ParticlesBackground />
@@ -122,54 +159,16 @@ function MainAppContent() {
             <div className="blob blob-3" />
           </div>
 
-          {/* Floating Theme Toggle */}
-          <div
-            style={{
-              position: 'fixed',
-              top: '1.5rem',
-              right: '1.5rem',
-              zIndex: 1000,
-            }}
-          >
-            <button
-              onClick={toggleTheme}
-              aria-label="Toggle Theme"
-              style={{
-                background: 'var(--bg-glass)',
-                backdropFilter: 'blur(12px)',
-                WebkitBackdropFilter: 'blur(12px)',
-                border: '1px solid var(--border-color)',
-                color: 'var(--text-primary)',
-                padding: '0.75rem',
-                borderRadius: '50%',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: 'var(--shadow-md)',
-                outline: 'none',
-                width: '45px',
-                height: '45px',
-                transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease',
-              }}
-              className="hover-scale glass-panel"
-            >
-              {theme === 'dark' ? <Sun size={20} style={{ color: '#fbbf24' }} /> : <Moon size={20} style={{ color: '#6366f1' }} />}
-            </button>
-          </div>
-
           {/* Page Sections */}
-          <main className="main-with-sidebar">
+          <main className="main-with-sidebar fixed-controls-offset">
             <Hero />
             <About />
             <Gallery />
             <Projects />
             <Experience />
             <Contact />
+            <Footer />
           </main>
-
-          {/* Footer */}
-          <Footer />
         </div>
       )}
     </>

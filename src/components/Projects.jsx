@@ -129,7 +129,7 @@ export const Projects = () => {
           Business <span className="gradient-text">Ventures</span>
         </h2>
         <p 
-          className="reveal-on-scroll delay-200"
+          className="reveal-on-scroll delay-200 text-justify"
           style={{ 
             color: 'var(--text-secondary)', 
             fontSize: '1.1rem', 
@@ -143,16 +143,8 @@ export const Projects = () => {
       </div>
 
       {/* Category Filters */}
-      <div className="reveal-on-scroll delay-300" style={{ display: 'flex', justifyContent: 'center', marginBottom: '3rem' }}>
-        <div style={{ 
-          display: 'flex', 
-          gap: '0.5rem', 
-          flexWrap: 'wrap',
-          background: 'var(--bg-glass)',
-          padding: '0.5rem',
-          borderRadius: '12px',
-          border: '1px solid var(--border-color)'
-        }}>
+      <div className="reveal-on-scroll delay-300" style={{ display: 'flex', justifyContent: 'center', marginBottom: '3rem', padding: '0 0.25rem' }}>
+        <div className="category-filters">
           {categories.map((category) => (
             <button
               key={category}
@@ -176,16 +168,8 @@ export const Projects = () => {
       </div>
 
       {/* Projects Grid */}
-      <div 
-        className="reveal-on-scroll delay-400"
-        style={{ 
-          display: 'grid', 
-          gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))', 
-          gap: '2rem',
-          marginBottom: '2rem'
-        }}
-      >
-        {filteredProjects.map((project, index) => (
+      <div className="reveal-on-scroll delay-400 projects-grid">
+        {filteredProjects.map((project) => (
           <div
             key={project.id}
             className="glass-panel project-card"
@@ -245,7 +229,7 @@ export const Projects = () => {
             </h3>
 
             {/* Description */}
-            <p style={{ 
+            <p className="text-justify" style={{ 
               color: 'var(--text-secondary)', 
               lineHeight: 1.6,
               marginBottom: '1.25rem',

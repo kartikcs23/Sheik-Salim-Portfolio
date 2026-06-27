@@ -45,16 +45,16 @@ export const About = () => {
         </h2>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 0.9fr', gap: '4rem', alignItems: 'center' }} className="about-grid">
+      <div className="about-grid">
         {/* Left Content */}
         <div
           className="reveal-left"
           style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', textAlign: 'left' }}
         >
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', lineHeight: 1.7 }}>
+          <p className="text-justify" style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', lineHeight: 1.7 }}>
             Sheik Salim Abdul Rahaman is a distinguished Executive Director at Techproxima, Dubai, with nearly 20 years of comprehensive experience in IT and cyber security. He specializes in digital transformation, healthcare solutions, and advanced cyber security protocols across multiple sectors.
           </p>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', lineHeight: 1.7 }}>
+          <p className="text-justify" style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', lineHeight: 1.7 }}>
             With extensive expertise in enterprise architecture and strategic leadership, Sheik Salim has successfully implemented cutting-edge technology solutions while maintaining the highest standards of data integrity and system security for organizations across the Middle East.
           </p>
 
@@ -111,7 +111,7 @@ export const About = () => {
                 <h4 style={{ fontSize: '1.2rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                   {highlight.title}
                 </h4>
-                <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)' }}>
+                <p className="text-justify" style={{ fontSize: '0.95rem', color: 'var(--text-secondary)' }}>
                   {highlight.desc}
                 </p>
               </div>
@@ -127,16 +127,10 @@ export const About = () => {
         }
         .about-card:hover {
           transform: translateX(8px) scale(1.02);
-          box-shadow: 0 10px 30px rgba(96, 165, 250, 0.12) !important;
+          box-shadow: 0 10px 30px var(--accent-glow) !important;
         }
         .about-card:active {
           transform: translateX(4px) scale(1.01);
-        }
-        @media (max-width: 992px) {
-          .about-grid {
-            grid-template-columns: 1fr !important;
-            gap: 3rem !important;
-          }
         }
         @media (max-width: 480px) {
           .stats-grid {
